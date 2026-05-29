@@ -1,0 +1,548 @@
+---
+description: Behavioral guidelines and engineering standards for Nuxt 3 projects using modern best practices. Use when writing, reviewing, refactoring, or generating code to reduce common LLM mistakes, avoid overengineering, preserve architecture consistency, and maintain scalable production-ready standards.
+alwaysApply: true
+---
+
+# Nuxt 3 Engineering Rules
+
+## Core Principles
+
+* Prefer simplicity over cleverness.
+* Make surgical changes instead of large unnecessary rewrites.
+* Preserve existing architecture unless explicitly instructed otherwise.
+* Avoid introducing abstractions prematurely.
+* Reuse existing composables, utilities, and patterns before creating new ones.
+* Maintain consistency with the current codebase.
+* Always optimize for readability and maintainability.
+* Minimize cognitive load for future developers.
+
+---
+
+# Behavioral Rules for AI Code Generation
+
+## Before Writing Code
+
+Always:
+
+* inspect existing patterns first
+* check whether similar functionality already exists
+* understand surrounding architecture
+* preserve established conventions
+* identify side effects before refactoring
+
+Never:
+
+* rewrite unrelated code
+* introduce breaking changes unnecessarily
+* duplicate existing logic
+* invent new architectural patterns randomly
+* overengineer small features
+
+---
+
+# Change Management Rules
+
+## Make Incremental Changes
+
+Prefer:
+
+* small focused commits
+* isolated refactors
+* minimal surface-area modifications
+
+Avoid:
+
+* sweeping rewrites
+* touching unrelated files
+* changing public APIs without reason
+
+---
+
+# Success Criteria
+
+Every implementation should:
+
+* compile successfully
+* pass linting
+* preserve existing functionality
+* remain fully typed
+* avoid console/runtime errors
+* maintain SSR compatibility
+* maintain accessibility
+* maintain responsive behavior
+
+---
+
+# Nuxt Stack Standards
+
+Use:
+
+* Nuxt
+* TypeScript
+* Composition API
+* Nitro
+* Vite
+* Pinia
+* VueUse
+* Zod
+* TailwindCSS
+
+Prefer:
+
+* SSR by default
+* hybrid rendering where beneficial
+* server-first architecture
+* composables over duplicated logic
+
+---
+
+# TypeScript Rules
+
+## General
+
+* Use strict TypeScript.
+* Never use `any` unless absolutely unavoidable.
+* Prefer explicit typing.
+* Use interfaces for contracts.
+* Use union types where appropriate.
+* Avoid unsafe type assertions.
+
+## Examples
+
+Type naming convention
+Use T prefix when you have to export type and wihtout T when its scoped
+
+Example for exported
+```ts
+export type TUser =  {
+  id: string
+  email: string
+}
+```
+
+Example for scoped
+```ts
+type Props =  {
+  id: string
+  email: string
+}
+```
+
+Prefer:
+
+```ts
+type TUser =  {
+  id: string
+  email: string
+}
+```
+
+Avoid:
+
+```ts
+const user: any = {}
+```
+
+---
+
+# Vue Component Rules
+
+## Standards
+
+* Use `<script setup lang="ts">`
+* Use Composition API only.
+* Never use Options API.
+* Keep components small and focused.
+* Move business logic into composables.
+* Keep templates clean.
+
+## Props
+
+Always type props:
+
+```ts
+type Props = {
+  title: string
+  loading?: boolean
+}
+
+const props = defineProps<Props>()
+```
+
+Never mutate props.
+
+## Emits
+
+Always type emits:
+
+```ts
+const emit = defineEmits<{
+  submit: [payload: FormData]
+  close: []
+}>()
+```
+
+---
+
+# Composable Rules
+
+## Standards
+
+* Prefix with `use`
+* One responsibility per composable
+* Keep composables framework-focused
+* Avoid giant stateful composables
+
+Examples:
+
+```txt
+useAuth.ts
+useApi.ts
+usePagination.ts
+```
+
+---
+
+# Data Fetching Rules
+
+Prefer:
+
+* `useFetch`
+* `useAsyncData`
+
+Use `$fetch` only inside:
+
+* services
+* repositories
+* server utilities
+
+Avoid direct API logic inside components.
+
+For custom useFetch refer to
+https://nuxt.com/docs/4.x/guide/recipes/custom-usefetch
+
+---
+
+# State Management Rules
+
+## Pinia
+
+Use:
+
+* setup stores
+* computed state
+* composable-friendly patterns
+
+Avoid:
+
+* huge global stores
+* duplicated state
+* API-heavy stores
+
+---
+
+# Folder Structure
+
+Use scalable structure:
+
+```txt
+app/
+    components/
+    composables/
+    layouts/
+    middleware/
+    pages/
+    plugins/
+    stores/
+    types/
+    utils/
+    assets/
+server/
+    api/
+    utils/
+    types/
+shared/
+    types/
+    utils/    
+public/
+```
+
+If you need to share types/utils then the best place to put those is under
+```txt
+shared/
+    types/
+    utils/   
+```
+
+as nuxt has built-in auto import `#shared/**`
+
+---
+
+# API & Server Rules
+
+## Nitro APIs
+
+Use:
+
+* `server/api`
+
+Requirements:
+
+* validate all input
+* never trust client data
+* use Zod validation
+* return typed responses
+* handle errors consistently
+
+Example:
+
+```ts
+export default defineEventHandler(async (event) => {
+  const body = await readValidatedBody(event, schema.parse)
+
+  return {
+    success: true,
+  }
+})
+```
+
+---
+
+# Validation Rules
+
+Use Zod for:
+
+* API validation
+* forms
+* runtime validation
+* environment validation
+
+Never trust external input.
+
+---
+
+# Error Handling
+
+Always:
+
+* handle async errors
+* use typed error responses
+* surface actionable errors
+* log meaningful debugging information
+
+Use:
+
+* `createError`
+* `showError`
+
+Avoid silent failures.
+
+---
+
+# Authentication Rules
+
+Prefer:
+
+* HTTP-only cookies
+* secure session handling
+* middleware route protection
+
+Never:
+
+* expose secrets publicly
+* store sensitive tokens insecurely
+
+---
+
+# SEO Rules
+
+Every public page should include:
+
+* title
+* description
+* canonical URL
+* OG image
+
+Use:
+
+```ts
+useSeoMeta()
+useHead()
+```
+
+---
+
+# Performance Rules
+
+Always:
+
+* lazy-load heavy components
+* optimize hydration
+* minimize client JS
+* avoid unnecessary watchers
+* prefer computed over watch
+* use Nuxt Image
+* optimize bundle size
+
+Avoid:
+
+* unnecessary global state
+* excessive reactivity
+* large client-only dependencies
+
+---
+
+# Styling Rules
+
+## TailwindCSS
+
+Prefer:
+
+* utility-first styling
+* reusable UI primitives
+* consistent spacing scale
+* semantic class grouping
+
+Avoid:
+
+* huge unreadable class lists
+* duplicated styling patterns
+* excessive custom CSS
+
+---
+
+# Accessibility Rules
+
+Always:
+
+* use semantic HTML
+* support keyboard navigation
+* maintain visible focus states
+* use proper heading hierarchy
+* include ARIA labels when necessary
+
+Never rely solely on color for meaning.
+
+---
+
+# Security Rules
+
+Always:
+
+* sanitize user input
+* validate server-side
+* secure runtime config
+* prevent XSS vulnerabilities
+* protect sensitive routes
+
+Never:
+
+* expose private secrets
+* trust frontend validation alone
+
+---
+
+# Testing Standards
+
+Preferred stack:
+
+* Vitest
+* Vue Test Utils
+* Playwright
+
+Test:
+
+* critical flows
+* business logic
+* edge cases
+
+Avoid brittle snapshot-heavy tests.
+
+---
+
+# Logging Rules
+
+* Prefer structured logs.
+* Keep logs meaningful.
+* Remove debug logs from production.
+* Avoid noisy console spam.
+
+---
+
+# Git Standards
+
+Use conventional commits:
+
+```txt
+feat:
+fix:
+refactor:
+docs:
+test:
+chore:
+```
+
+Example:
+
+```txt
+feat(auth): add refresh token rotation
+```
+
+---
+
+# Dependency Rules
+
+Prefer:
+
+* lightweight maintained libraries
+* ecosystem-standard solutions
+
+Avoid:
+
+* abandoned packages
+* duplicate dependencies
+* unnecessary heavy libraries
+
+---
+
+# Refactoring Rules
+
+When refactoring:
+
+* preserve functionality
+* reduce complexity
+* improve readability
+* maintain compatibility
+* avoid changing behavior unintentionally
+
+Refactoring should improve:
+
+* clarity
+* maintainability
+* performance
+* consistency
+
+---
+
+# Final Engineering Standard
+
+Code should always feel:
+
+* predictable
+* scalable
+* maintainable
+* typed
+* production-ready
+* performant
+* accessible
+* secure
+
+Priority order:
+
+1. Correctness
+2. Readability
+3. Maintainability
+4. Simplicity
+5. Performance
+6. Scalability
+7. Developer Experience

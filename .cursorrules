@@ -1,0 +1,18 @@
+# Git Standards
+
+Use conventional commits:
+
+```txt
+feat:
+fix:
+refactor:
+docs:
+test:
+chore:
+```
+
+Example:
+
+```txt
+feat(auth): add refresh token rotation
+```
