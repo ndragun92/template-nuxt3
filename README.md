@@ -216,3 +216,6 @@ This template includes several performance optimizations:
 ## Browser Support
 
 See [Baseline Browser Mapping](https://github.com/web-platform-dx/baseline-browser-mapping) for browser support details.
+
+## Ui Ux Pro Max Skill
+See [Documentation](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) for different agents (.cursor) is included already
