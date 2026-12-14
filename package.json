@@ -18,7 +18,7 @@
     "typecheck": "nuxt typecheck"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=24.15.0"
   },
   "devDependencies": {
     "@iconify-json/mdi": "^1.2.3",
